@@ -17,9 +17,9 @@ export OMP_NUM_THREADS=1
 
 ## basic setup for the env
 export CLUSTER_NAME=""
-export HOME_PREFIX="TODO"
-export PROJECT_PREFIX="TODO"
-export SCRATCH_PREFIX="TODO"
+export HOME_PREFIX="./project"
+export PROJECT_PREFIX="./project"
+export SCRATCH_PREFIX="/tmp"
 mkdir -p "${HOME_PREFIX}" "${PROJECT_PREFIX}" "${SCRATCH_PREFIX}"
 
 export PROJECT_NAME="rl-reasoning"
@@ -38,7 +38,7 @@ export OUTPUT_DIR="${PROJECT_DIR}/outputs"
 export LOGGING_DIR="${PROJECT_DIR}/logs"
 mkdir -p "${CKPT_DIR}" "${DATA_DIR}" "${OUTPUT_DIR}" "${LOGGING_DIR}"
 
-export WANDB_API_KEY="TODO"
+export WANDB_API_KEY=""  # Optional - replace with your key or leave empty
 export WANDB_PROJECT="${TOPIC_NAME}"
 export WANDB_DIR="${OUTPUT_DIR}"
 
@@ -48,9 +48,9 @@ export CACHE_DIR="${PROJECT_DIR}/.cache"
 export WANDB_CACHE_DIR="${CACHE_DIR}"
 export TRITON_CACHE_DIR="${CACHE_DIR}/triton_cache"
 
-export HF_TOKEN="TODO"
+export HF_TOKEN=""  # Replace with your Hugging Face token
 git config --global credential.helper store
-huggingface-cli login --token $HF_TOKEN --add-to-git-credential
+hf auth login --token $HF_TOKEN --add-to-git-credential
 
 export HF_HOME="${CACHE_DIR}/huggingface"
 export HUGGINGFACE_HUB_CACHE="${HF_HOME}/hub"
